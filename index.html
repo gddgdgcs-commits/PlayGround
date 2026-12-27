@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="bn">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+  <meta name="theme-color" content="#102a36"><title>ওপেন ওয়ার্ল্ড বাংলা গেম</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="game-shell">
+    <canvas id="world" aria-label="খেলার জগৎ"></canvas>
+    <div class="vignette"></div>
+    <header class="topbar">
+      <div class="brand"><div class="brand-mark"><span>✦</span></div><div><div class="eyebrow">SUNSET RIFT · অভিযান ০৭</div><h1>ওপেন ওয়ার্ল্ড <b>বাংলা গেম</b></h1></div></div>
+      <div class="location"><span class="location-dot"></span><div><small>আপনার অবস্থান</small><strong id="locationName">মত্তু শহর</strong></div><span class="divider"></span><strong class="zone-label">ফ্রি ফায়ার জোন</strong></div>
+      <div class="top-actions"><button class="icon-button" id="roomBtn" title="অনলাইন রুম">⌘<span class="online-dot"></span></button><button class="icon-button" id="soundBtn" title="মাইক চালু / বন্ধ">🎙</button><div class="gems"><span class="gem-icon">◆</span><span>জেমস</span><b id="gems">240</b><button id="addGem">+</button></div><button class="icon-button menu-button" id="menuBtn">☰</button></div>
+    </header>
+    <section class="mission-card"><div class="mission-icon">✧</div><div class="mission-copy"><div class="mission-kicker">অভিযান: বিশ্ব অনুসন্ধান <span>নতুন</span></div><strong>রিফ্ট-কোর উদ্ধার করো</strong><small>৩টি শক্তি-স্ফটিক সংগ্রহ · স্কোয়াডকে বাঁচাও</small><div class="mission-progress"><i id="missionBar"></i></div></div><div class="mission-count"><b id="shardCount">০</b><small>/ ৩</small></div><button class="collapse-mission" id="missionToggle">⌃</button></section>
+    <div class="weather-pill"><span>☀</span> সোনালি বিকেল <i>•</i> ২৮°</div>
+    <aside class="minimap-wrap"><div class="map-heading"><span>এলাকা মানচিত্র</span><span class="map-live"><i></i> লাইভ</span></div><canvas id="minimap" width="190" height="130"></canvas><div class="map-legend"><span><i class="legend-player"></i> তুমি</span><span><i class="legend-enemy"></i> শত্রু</span><span><i class="legend-goal"></i> লক্ষ্য</span></div></aside>
+    <div class="world-label town-label"><span>মত্তু শহর</span><small>নদী বাজার</small></div><div class="world-label zone-world-label"><span>রিফ্ট ব্যারিকেড</span><small>সতর্কতা · বিপদ</small></div>
+    <div class="hud-bottom">
+      <div class="stats-panel"><div class="hero-mini"><div class="hero-face">🧑🏽‍🚀<span class="face-status"></span></div><div><b>আরিফ</b><small>এলিয়েন রেঞ্জার</small></div><span class="level-tag">LV ১৫</span></div><div class="stat-row"><span>এইচপি</span><div class="bar-track hp-track"><i id="hpBar"></i></div><b id="hpText">১০০</b></div><div class="stat-row"><span>স্ট্যামিনা</span><div class="bar-track stamina-track"><i id="staminaBar"></i></div><b id="staminaText">৮০</b></div><div class="xp-row"><span>XP</span><div class="bar-track xp-track"><i></i></div><small>পরবর্তী লেভেল</small></div></div>
+      <div class="squad-panel"><div class="squad-title">তোমার স্কোয়াড <span>BOT টিম · ৩/৪</span></div><div class="squad-list" id="squadList"></div></div>
+      <div class="control-hint"><span class="key">W A S D</span> চলাফেরা <span class="hint-sep">·</span><span class="key">E</span> রূপান্তর <span class="hint-sep">·</span><span class="key">SPACE</span> আক্রমণ</div>
+    </div>
+    <div class="joystick" id="joystick"><div class="joy-ring"><div class="joy-knob" id="joyKnob"></div></div><span>চলো</span></div>
+    <div class="action-controls"><button class="action-btn attack-btn" id="attackBtn"><span class="action-glyph">✦</span><b>আক্রমণ</b><small>HIT</small></button><button class="action-btn dash-btn" id="dashBtn"><span class="action-glyph">➤</span><b>ড্যাশ</b><small>DASH</small></button><button class="action-btn transform-btn" id="transformBtn"><span class="action-glyph">◈</span><b>রূপান্তর</b><small>এলিয়েন</small></button><button class="action-btn drive-btn" id="driveBtn"><span class="action-glyph">🚙</span><b id="driveLabel">গাড়ি চালাও</b></button><button class="switch-btn" id="switchBtn"><span>⇄</span> হিরো বদল</button></div>
+    <div class="toast" id="toast"></div><div class="damage-flash" id="damageFlash"></div>
+    <div class="start-overlay" id="startOverlay"><div class="intro-card"><div class="intro-orbit">✦</div><div class="eyebrow">তোমার শহর · তোমার অভিযান</div><h2>রিফ্টের ওপারে<br><span>অজানা এক পৃথিবী</span></h2><p>নদী বাজারের শান্ত বিকেল ভেঙে পড়েছে এক রহস্যময় রিফ্ট। স্কোয়াড নিয়ে ঝাঁপিয়ে পড়ো, স্ফটিক কুড়াও, শহরকে বাঁচাও!</p><div class="intro-tags"><span>◉ অফলাইন বট স্কোয়াড</span><span>⌖ নতুন লেভেল</span><span>✧ রিফ্ট সার্জ</span></div><button class="play-button" id="playBtn">অভিযান শুরু <span>→</span></button><small class="intro-note">WASD / তীরচিহ্নে চলুন · মোবাইলে জয়স্টিক ব্যবহার করুন</small></div></div>
+    <div class="modal-backdrop" id="modalBackdrop"><div class="modal-card"><button class="modal-close" id="modalClose">×</button><div class="modal-symbol">⌘</div><div class="eyebrow">স্কোয়াড সংযোগ</div><h3>অনলাইন রুম</h3><p>এই প্রোটোটাইপে বট স্কোয়াড প্রস্তুত। বন্ধুদের সঙ্গে খেলতে রুম কোড শেয়ার ফিচার শিগগিরই আসছে!</p><div class="room-code"><span>তোমার রুম কোড</span><b>BD-৭১৫-RIFT</b><button id="copyRoom">কপি</button></div><div class="offline-status"><i></i> অফলাইন বট স্কোয়াড সক্রিয়</div></div></div>
+    <div class="level-toast" id="levelToast"><span>✦</span><div><b>রিফ্ট ব্যারিকেড</b><small>নতুন লেভেল আনলক হয়েছে</small></div></div>
+  </main>
+  <script src="game.js"></script>
+</body>
+</html>
